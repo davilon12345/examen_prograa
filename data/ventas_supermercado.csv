@@ -1,0 +1,43 @@
+id_venta,fecha,producto,categoria,cantidad,precio_unitario,total_venta,metodo_pago,sucursal
+1,2026-01-03,Granola nórdica,Abarrotes,4,6.40,25.60,Tarjeta de crédito,Central
+2,2026-01-05,Manzanas frescas,Productos frescos,8,2.80,22.40,Tarjeta de débito,Sucursal Norte
+3,2026-01-07,Yogur griego,Lácteos,6,4.90,29.40,Transferencia QR,Plaza Comercial
+4,2026-01-10,Pan integral,Panadería,5,3.60,18.00,Efectivo,Mercado Sur
+5,2026-01-12,Café frío,Bebidas,7,4.50,31.50,Tarjeta de crédito,Express Aeropuerto
+6,2026-01-14,Detergente ecológico,Cuidado del hogar,3,8.70,26.10,Transferencia bancaria,Central
+7,2026-01-18,Aceite de oliva,Abarrotes,2,12.50,25.00,Tarjeta de débito,Sucursal Norte
+8,2026-01-21,Salmón fresco,Productos frescos,4,15.90,63.60,Tarjeta de crédito,Plaza Comercial
+9,2026-01-24,Barra proteica,Bienestar,9,2.70,24.30,Transferencia QR,Mercado Sur
+10,2026-01-26,Té verde,Bebidas,5,3.10,15.50,Efectivo,Express Aeropuerto
+11,2026-02-02,Leche de almendra,Lácteos,8,4.20,33.60,Tarjeta de débito,Central
+12,2026-02-05,Pack de palta,Productos frescos,6,6.80,40.80,Tarjeta de crédito,Sucursal Norte
+13,2026-02-08,Arroz orgánico,Abarrotes,7,5.20,36.40,Transferencia QR,Plaza Comercial
+14,2026-02-12,Jabón de manos,Cuidado personal,6,3.30,19.80,Efectivo,Mercado Sur
+15,2026-02-16,Agua con gas,Bebidas,12,1.80,21.60,Tarjeta de débito,Express Aeropuerto
+16,2026-02-20,Granola nórdica,Abarrotes,5,6.40,32.00,Transferencia bancaria,Central
+17,2026-02-24,Manzanas frescas,Productos frescos,10,2.80,28.00,Tarjeta de crédito,Sucursal Norte
+18,2026-03-01,Yogur griego,Lácteos,7,4.90,34.30,Transferencia QR,Plaza Comercial
+19,2026-03-06,Pan integral,Panadería,9,3.60,32.40,Efectivo,Mercado Sur
+20,2026-03-10,Café frío,Bebidas,6,4.50,27.00,Tarjeta de crédito,Express Aeropuerto
+21,2026-03-14,Detergente ecológico,Cuidado del hogar,4,8.70,34.80,Tarjeta de débito,Central
+22,2026-03-19,Aceite de oliva,Abarrotes,3,12.50,37.50,Tarjeta de crédito,Sucursal Norte
+23,2026-03-22,Salmón fresco,Productos frescos,5,15.90,79.50,Transferencia bancaria,Plaza Comercial
+24,2026-03-27,Barra proteica,Bienestar,11,2.70,29.70,Transferencia QR,Mercado Sur
+25,2026-04-01,Té verde,Bebidas,8,3.10,24.80,Efectivo,Express Aeropuerto
+26,2026-04-05,Leche de almendra,Lácteos,6,4.20,25.20,Tarjeta de débito,Central
+27,2026-04-09,Pack de palta,Productos frescos,7,6.80,47.60,Tarjeta de crédito,Sucursal Norte
+28,2026-04-14,Arroz orgánico,Abarrotes,8,5.20,41.60,Transferencia QR,Plaza Comercial
+29,2026-04-18,Jabón de manos,Cuidado personal,7,3.30,23.10,Efectivo,Mercado Sur
+30,2026-04-21,Agua con gas,Bebidas,14,1.80,25.20,Tarjeta de débito,Express Aeropuerto
+31,2026-04-26,Granola nórdica,Abarrotes,6,6.40,38.40,Tarjeta de crédito,Central
+32,2026-05-02,Manzanas frescas,Productos frescos,12,2.80,33.60,Tarjeta de débito,Sucursal Norte
+33,2026-05-06,Yogur griego,Lácteos,9,4.90,44.10,Transferencia QR,Plaza Comercial
+34,2026-05-11,Pan integral,Panadería,7,3.60,25.20,Efectivo,Mercado Sur
+35,2026-05-15,Café frío,Bebidas,10,4.50,45.00,Tarjeta de crédito,Express Aeropuerto
+36,2026-05-19,Detergente ecológico,Cuidado del hogar,5,8.70,43.50,Transferencia bancaria,Central
+37,2026-05-23,Aceite de oliva,Abarrotes,4,12.50,50.00,Tarjeta de débito,Sucursal Norte
+38,2026-05-28,Salmón fresco,Productos frescos,6,15.90,95.40,Tarjeta de crédito,Plaza Comercial
+39,2026-06-01,Barra proteica,Bienestar,13,2.70,35.10,Transferencia QR,Mercado Sur
+40,2026-06-06,Té verde,Bebidas,9,3.10,27.90,Efectivo,Express Aeropuerto
+41,2026-06-10,Leche de almendra,Lácteos,7,4.20,29.40,Tarjeta de débito,Central
+42,2026-06-14,Pack de palta,Productos frescos,9,6.80,61.20,Tarjeta de crédito,Sucursal Norte

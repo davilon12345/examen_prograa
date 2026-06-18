@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="dashboard-hero compact-hero">
+    <div>
+        <p class="eyebrow">Flujo de datos</p>
+        <h2>Importación CSV</h2>
+        <p class="hero-copy">Carga datos de ventas con pandas y guárdalos en PostgreSQL.</p>
+    </div>
+    <a href="{{ url_for('dashboard.sales') }}" class="btn btn-light">
+        <i class="bi bi-table"></i>
+        Tabla de ventas
+    </a>
+</section>
+
+<section class="dashboard-grid two-columns import-grid">
+    <article class="form-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Carga</p>
+                <h3>Importar archivo CSV</h3>
+            </div>
+        </div>
+        <form method="post" enctype="multipart/form-data" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+                {{ form.csv_file.label(class="form-label") }}
+                {{ form.csv_file(class="form-control") }}
+            </div>
+            <label class="form-check d-flex align-items-center gap-2 mb-4">
+                {{ form.replace_existing(class="form-check-input") }}
+                <span class="form-check-label">Reemplazar ventas existentes</span>
+            </label>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-cloud-arrow-up"></i>
+                Importar CSV
+            </button>
+        </form>
+    </article>
+
+    <article class="form-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Datos de demostración</p>
+                <h3>Conjunto de datos de ejemplo</h3>
+            </div>
+        </div>
+        <p class="muted-copy">Usa el archivo incluido <strong>ventas_supermercado.csv</strong> para poblar el panel.</p>
+        <p class="path-chip">{{ sample_path }}</p>
+        <form method="post" action="{{ url_for('data.import_sample_csv') }}" class="d-flex flex-wrap gap-2">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-light">
+                <i class="bi bi-database-add"></i>
+                Agregar filas de ejemplo
+            </button>
+            <button type="submit" class="btn btn-primary" name="replace_existing" value="1">
+                <i class="bi bi-arrow-repeat"></i>
+                Reemplazar con ejemplo
+            </button>
+        </form>
+    </article>
+</section>
+
+<section class="table-card">
+    <div class="table-toolbar">
+        <div>
+            <p class="eyebrow">Contrato CSV</p>
+            <h3>Columnas esperadas</h3>
+        </div>
+    </div>
+    <div class="column-contract">
+        <span>id_venta</span>
+        <span>fecha</span>
+        <span>producto</span>
+        <span>categoria</span>
+        <span>cantidad</span>
+        <span>precio_unitario</span>
+        <span>total_venta</span>
+        <span>metodo_pago</span>
+        <span>sucursal</span>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="dashboard-hero">
+    <div>
+        <p class="eyebrow">Resumen ejecutivo</p>
+        <h2>Panel de rendimiento de ventas</h2>
+        <p class="hero-copy">Inteligencia de ingresos filtrada desde los registros de ventas en PostgreSQL.</p>
+    </div>
+    <form class="filter-panel" method="get">
+        <div class="filter-field date-range-field">
+            <label>Rango de fechas</label>
+            <div class="date-range">
+                <input type="date" class="form-control" name="start_date"
+                       value="{{ current_filters.start_date }}"
+                       min="{{ payload.filters.min_date }}" max="{{ payload.filters.max_date }}">
+                <input type="date" class="form-control" name="end_date"
+                       value="{{ current_filters.end_date }}"
+                       min="{{ payload.filters.min_date }}" max="{{ payload.filters.max_date }}">
+            </div>
+        </div>
+        <div class="filter-field">
+            <label>Categoría</label>
+            <select class="form-select" name="category">
+                <option value="">Todas las categorías</option>
+                {% for category in payload.filters.categories %}
+                    <option value="{{ category }}" {{ "selected" if current_filters.category == category else "" }}>
+                        {{ category }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-field">
+            <label>Método de pago</label>
+            <select class="form-select" name="payment_method">
+                <option value="">Todos los métodos</option>
+                {% for method in payload.filters.payment_methods %}
+                    <option value="{{ method }}" {{ "selected" if current_filters.payment_method == method else "" }}>
+                        {{ method }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-field">
+            <label>Sucursal</label>
+            <select class="form-select" name="branch">
+                <option value="">Todas las sucursales</option>
+                {% for branch in payload.filters.branches %}
+                    <option value="{{ branch }}" {{ "selected" if current_filters.branch == branch else "" }}>
+                        {{ branch }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="filter-actions">
+            <a class="btn btn-light" href="{{ url_for('dashboard.index') }}">
+                <i class="bi bi-arrow-counterclockwise"></i>
+            </a>
+            <button class="btn btn-primary" type="submit">
+                <i class="bi bi-funnel"></i>
+                Aplicar
+            </button>
+        </div>
+    </form>
+</section>
+
+<section class="kpi-grid" aria-label="Indicadores clave de rendimiento">
+    <article class="kpi-card accent-blue">
+        <div class="kpi-icon"><i class="bi bi-currency-dollar"></i></div>
+        <span>Ingresos totales</span>
+        <strong>{{ "${:,.2f}".format(payload.kpis.total_revenue) }}</strong>
+    </article>
+    <article class="kpi-card accent-orange">
+        <div class="kpi-icon"><i class="bi bi-bag-check"></i></div>
+        <span>Productos vendidos</span>
+        <strong>{{ "{:,}".format(payload.kpis.total_products) }}</strong>
+    </article>
+    <article class="kpi-card accent-sage">
+        <div class="kpi-icon"><i class="bi bi-bar-chart-line"></i></div>
+        <span>Promedio por venta</span>
+        <strong>{{ "${:,.2f}".format(payload.kpis.average_sale) }}</strong>
+    </article>
+    <article class="kpi-card accent-ink">
+        <div class="kpi-icon"><i class="bi bi-award"></i></div>
+        <span>Categoría con mayor venta</span>
+        <strong>{{ payload.kpis.top_category }}</strong>
+    </article>
+</section>
+
+<section class="chart-card chart-wide" id="analytics">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Tendencia</p>
+            <h3>Ingresos por fecha</h3>
+        </div>
+    </div>
+    <div class="chart-frame chart-frame-large">
+        <canvas id="revenueTrendChart"></canvas>
+    </div>
+</section>
+
+<section class="dashboard-grid two-columns">
+    <article class="chart-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Categoría</p>
+                <h3>Ingresos por categoría</h3>
+            </div>
+        </div>
+        <div class="chart-frame">
+            <canvas id="revenueByCategoryChart"></canvas>
+        </div>
+    </article>
+    <article class="chart-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Sucursal</p>
+                <h3>Ingresos por sucursal</h3>
+            </div>
+        </div>
+        <div class="chart-frame">
+            <canvas id="revenueByBranchChart"></canvas>
+        </div>
+    </article>
+</section>
+
+<section class="dashboard-grid three-columns">
+    <article class="chart-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Pagos</p>
+                <h3>Métodos de pago</h3>
+            </div>
+        </div>
+        <div class="chart-frame">
+            <canvas id="paymentMethodsChart"></canvas>
+        </div>
+    </article>
+    <article class="chart-card wide-on-tablet">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Productos</p>
+                <h3>10 productos principales</h3>
+            </div>
+        </div>
+        <div class="chart-frame">
+            <canvas id="topProductsChart"></canvas>
+        </div>
+    </article>
+    <article class="chart-card">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Composición</p>
+                <h3>Distribución por categoría</h3>
+            </div>
+        </div>
+        <div class="chart-frame">
+            <canvas id="categoryDistributionChart"></canvas>
+        </div>
+    </article>
+</section>
+
+<section class="table-card">
+    <div class="table-toolbar">
+        <div>
+            <p class="eyebrow">Conjunto de datos</p>
+            <h3>Registros de ventas</h3>
+        </div>
+        <div class="table-controls">
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="search" id="salesSearch" placeholder="Buscar registros">
+            </div>
+            <select id="rowsPerPage" class="form-select">
+                <option value="10">10 filas</option>
+                <option value="15">15 filas</option>
+                <option value="25">25 filas</option>
+                <option value="50">50 filas</option>
+            </select>
+        </div>
+    </div>
+    <div class="table-responsive premium-table-wrap">
+        <table class="table premium-table align-middle">
+            <thead>
+                <tr>
+                    <th data-sort="sale_date">Fecha <i class="bi bi-chevron-expand"></i></th>
+                    <th data-sort="product">Producto <i class="bi bi-chevron-expand"></i></th>
+                    <th data-sort="category">Categoría <i class="bi bi-chevron-expand"></i></th>
+                    <th data-sort="quantity">Cantidad <i class="bi bi-chevron-expand"></i></th>
+                    <th data-sort="unit_price">Precio unitario <i class="bi bi-chevron-expand"></i></th>
+                    <th data-sort="total_sale">Total de venta <i class="bi bi-chevron-expand"></i></th>
+                    <th data-sort="payment_method">Método de pago <i class="bi bi-chevron-expand"></i></th>
+                    <th data-sort="branch">Sucursal <i class="bi bi-chevron-expand"></i></th>
+                </tr>
+            </thead>
+            <tbody data-sales-body></tbody>
+        </table>
+    </div>
+    <div class="table-footer">
+        <span id="tableSummary">0 registros</span>
+        <div class="pagination-controls">
+            <button class="btn btn-light btn-icon" id="prevPage" type="button" aria-label="Página anterior">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <span id="pageIndicator">Página 1</span>
+            <button class="btn btn-light btn-icon" id="nextPage" type="button" aria-label="Página siguiente">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.dashboardPayload = {{ payload|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

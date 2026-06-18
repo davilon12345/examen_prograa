@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block body_class %}auth-body{% endblock %}
+
+{% block body %}
+<main class="auth-shell">
+    <section class="auth-showcase">
+        <div class="showcase-card">
+            <div class="brand-lockup">
+                <span class="brand-mark">SA</span>
+                <span>Sistema de Análisis de Ventas</span>
+            </div>
+            <h1>Inteligencia de ventas de alto nivel para equipos modernos.</h1>
+            <p>Ingresos, categorías, sucursales y métodos de pago en un espacio claro y profesional.</p>
+            <div class="mini-metrics">
+                <div>
+                    <span class="mini-label">Ingresos</span>
+                    <strong>$48.2k</strong>
+                </div>
+                <div>
+                    <span class="mini-label">Crecimiento</span>
+                    <strong>18.4%</strong>
+                </div>
+                <div>
+                    <span class="mini-label">Sucursales</span>
+                    <strong>5</strong>
+                </div>
+            </div>
+            <div class="mini-chart" aria-hidden="true">
+                <span style="height: 42%"></span>
+                <span style="height: 64%"></span>
+                <span style="height: 52%"></span>
+                <span style="height: 76%"></span>
+                <span style="height: 88%"></span>
+                <span style="height: 70%"></span>
+                <span style="height: 94%"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="auth-panel">
+        <div class="auth-card">
+            <p class="eyebrow">Bienvenido de nuevo</p>
+            <h2>Iniciar sesión</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}" role="alert">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="post" novalidate>
+                {{ form.hidden_tag() }}
+                <div class="form-floating mb-3">
+                    {{ form.username_or_email(class="form-control", placeholder="Usuario o correo") }}
+                    {{ form.username_or_email.label }}
+                </div>
+                <div class="form-floating mb-3">
+                    {{ form.password(class="form-control", placeholder="Contraseña") }}
+                    {{ form.password.label }}
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <label class="form-check d-flex align-items-center gap-2">
+                        {{ form.remember(class="form-check-input") }}
+                        <span class="form-check-label">Mantener sesión iniciada</span>
+                    </label>
+                    <a href="{{ url_for('auth.register') }}" class="soft-link">Crear cuenta</a>
+                </div>
+                <button class="btn btn-primary w-100 auth-submit" type="submit">
+                    <i class="bi bi-arrow-right-circle"></i>
+                    Iniciar sesión
+                </button>
+            </form>
+        </div>
+    </section>
+</main>
+{% endblock %}

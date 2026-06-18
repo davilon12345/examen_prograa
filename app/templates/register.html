@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block body_class %}auth-body{% endblock %}
+
+{% block body %}
+<main class="auth-shell">
+    <section class="auth-showcase register-showcase">
+        <div class="showcase-card">
+            <div class="brand-lockup">
+                <span class="brand-mark">SA</span>
+                <span>Sistema de Análisis de Ventas</span>
+            </div>
+            <h1>Crea un espacio limpio para analizar ventas.</h1>
+            <p>Acceso seguro, persistencia en PostgreSQL y un panel listo para revisión ejecutiva.</p>
+            <div class="progress-stack" aria-hidden="true">
+                <span style="width: 88%"></span>
+                <span style="width: 72%"></span>
+                <span style="width: 95%"></span>
+                <span style="width: 63%"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="auth-panel">
+        <div class="auth-card">
+            <p class="eyebrow">Nueva cuenta</p>
+            <h2>Registro</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}" role="alert">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="post" novalidate>
+                {{ form.hidden_tag() }}
+                <div class="form-floating mb-3">
+                    {{ form.username(class="form-control", placeholder="Usuario") }}
+                    {{ form.username.label }}
+                </div>
+                <div class="form-floating mb-3">
+                    {{ form.email(class="form-control", placeholder="Correo electrónico") }}
+                    {{ form.email.label }}
+                </div>
+                <div class="form-floating mb-3">
+                    {{ form.password(class="form-control", placeholder="Contraseña") }}
+                    {{ form.password.label }}
+                </div>
+                <div class="form-floating mb-4">
+                    {{ form.confirm_password(class="form-control", placeholder="Confirmar contraseña") }}
+                    {{ form.confirm_password.label }}
+                </div>
+                <button class="btn btn-primary w-100 auth-submit" type="submit">
+                    <i class="bi bi-person-plus"></i>
+                    Crear cuenta
+                </button>
+                <p class="auth-switch">¿Ya estás registrado? <a href="{{ url_for('auth.login') }}">Iniciar sesión</a></p>
+            </form>
+        </div>
+    </section>
+</main>
+{% endblock %}
